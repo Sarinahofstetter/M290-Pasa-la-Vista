@@ -1,4 +1,3 @@
--- Pasta La Vista | Testdaten (aus 3_Normalform.xlsx)
 SET NAMES utf8mb4;
 
 -- kategorie
