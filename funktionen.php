@@ -1,7 +1,7 @@
 <?php
 // Hilfsfunktionen, die alle Seiten brauchen.
 
-// Erlaubte Werte für den Produktstatus (gleich wie das ENUM in der Datenbank)
+// Erlaubte Werte für den Produktstatus
 const STATUS_WERTE = ['erhältlich', 'ausverkauft', 'vorübergehend nicht lieferbar'];
 
 // Schützt jede Ausgabe vor XSS: Aus <script> wird harmloser Text.
@@ -53,7 +53,7 @@ function seiten_fuss(): void
 <?php
 }
 
-// Lädt die Einträge für die Dropdowns im Formular (Kategorie, Anlass, Lieferant).
+// Lädt die Einträge für die Dropdowns im Formular
 function lade_auswahllisten(PDO $pdo): array
 {
     return [
@@ -109,7 +109,7 @@ function produkt_pruefen(array $eingabe): array
     return [$p, $fehler];
 }
 
-// Die Werte in der Reihenfolge, wie sie INSERT und UPDATE brauchen.
+// Die Werte in der Reihenfolge, wie sie INSERT und UPDATE brauchen
 function produkt_werte(array $p): array
 {
     return [
