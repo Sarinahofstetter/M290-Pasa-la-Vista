@@ -6,9 +6,6 @@ require __DIR__ . '/funktionen.php';
 
 $pdo = db();
 
-// JOIN: Die Nummern in produkt werden durch die Namen aus den anderen Tabellen ersetzt.
-// LEFT JOIN beim Anlass, weil viele Produkte keinen Anlass haben (anlass_nr ist NULL).
-// Mit einem normalen JOIN würden diese Produkte sonst ganz fehlen.
 $sql = "SELECT p.produkt_nr, p.produktname, p.preis_chf, p.packungsgroesse,
                p.produktstatus, p.bild_pfad,
                k.bezeichnung AS kategorie,
