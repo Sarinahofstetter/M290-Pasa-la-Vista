@@ -6,16 +6,6 @@ require __DIR__ . '/funktionen.php';
 
 $pdo = db();
 
-$sql = "SELECT p.produkt_nr, p.produktname, p.preis_chf, p.packungsgroesse,
-               p.produktstatus, p.bild_pfad,
-               k.bezeichnung AS kategorie,
-               a.anlassname  AS anlass,
-               l.firmenname  AS lieferant
-        FROM produkt p
-        JOIN kategorie k      ON p.kategorie_nr   = k.kategorie_nr
-        JOIN lieferant l      ON p.lieferanten_id = l.lieferanten_id
-        LEFT JOIN anlass a    ON p.anlass_nr      = a.anlass_nr
-        ORDER BY p.produkt_nr";
 $produkte = $pdo->query($sql)->fetchAll();
 
 // Meldungen nach dem Hinzufügen, Ändern oder Löschen
