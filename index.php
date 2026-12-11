@@ -70,7 +70,7 @@ seiten_kopf('Unsere Pasta');
             <td><?= e($p['produkt_nr']) ?></td>
             <td><?= e($p['produktname']) ?></td>
             <td><?= e($p['kategorie']) ?></td>
-            <td><?= e($p['anlass'] ?? '') ?></td>
+            <td><?= e($p['anlass'] ?? '-') ?></td>
             <td><?= e($p['lieferant']) ?></td>
             <td><?= e($p['packungsgroesse']) ?></td>
             <td class="zahl">CHF <?= e(number_format((float) $p['preis_chf'], 2, '.', "'")) ?></td>
