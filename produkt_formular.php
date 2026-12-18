@@ -1,7 +1,5 @@
 <?php
 // Das Formular für ein Produkt. Wird von produkt_neu.php UND produkt_bearbeiten.php benutzt,
-// damit wir es nur einmal schreiben müssen.
-// Erwartet: $produkt (Werte), $auswahl (Dropdown-Listen), $fehler (Liste), $knopf_text
 ?>
 
 <?php if ($fehler): ?>

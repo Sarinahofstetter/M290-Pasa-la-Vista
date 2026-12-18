@@ -6,7 +6,7 @@ require __DIR__ . '/funktionen.php';
 
 $pdo = db();
 
-// Welches Produkt? Die Nummer kommt aus der Adresse: produkt_bearbeiten.php?id=5
+// Welches Produkt? Die Nummer kommt aus der Adresse
 $id = (int) ($_GET['id'] ?? 0);
 
 $stmt = $pdo->prepare('SELECT * FROM produkt WHERE produkt_nr = ?');
@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                      kategorie_nr = ?, anlass_nr = ?, lieferanten_id = ?, bild_pfad = ?
                  WHERE produkt_nr = ?'
             );
-            // Die Werte aus dem Formular plus die Produktnummer für das WHERE
+            // Die Werte aus dem Formular plus die Produktnummer 
             $stmt->execute([...produkt_werte($produkt), $id]);
             weiterleiten('index.php?meldung=geaendert');
         } catch (PDOException $ex) {
