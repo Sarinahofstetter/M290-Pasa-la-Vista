@@ -13,9 +13,15 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 
 $id = (int) ($_POST['id'] ?? 0);
 
+// Bildpfad merken, damit wir das hochgeladene Bild nach dem Löschen aufräumen können
+$stmt = $pdo->prepare('SELECT bild_pfad FROM produkt WHERE produkt_nr = ?');
+$stmt->execute([$id]);
+$bild_pfad = $stmt->fetchColumn() ?: null;
+
 try {
     $stmt = $pdo->prepare('DELETE FROM produkt WHERE produkt_nr = ?');
     $stmt->execute([$id]);
+    upload_loeschen($bild_pfad);
     weiterleiten('index.php?meldung=geloescht');
 } catch (PDOException $ex) {
     // 23000 = ON DELETE RESTRICT hat zugeschlagen:

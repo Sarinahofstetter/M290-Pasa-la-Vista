@@ -1,5 +1,7 @@
 <?php
 // Das Formular für ein Produkt. Wird von produkt_neu.php UND produkt_bearbeiten.php benutzt,
+// damit wir es nur einmal schreiben müssen.
+// Erwartet: $produkt (Werte), $auswahl (Dropdown-Listen), $fehler (Liste), $knopf_text
 ?>
 
 <?php if ($fehler): ?>
@@ -13,7 +15,8 @@
     </div>
 <?php endif; ?>
 
-<form method="post" class="formular">
+<!-- enctype="multipart/form-data" ist nötig, damit Dateien mitgeschickt werden -->
+<form method="post" class="formular" enctype="multipart/form-data">
     <label for="produktname">Produktname *</label>
     <input type="text" id="produktname" name="produktname" maxlength="100" required value="<?= e($produkt['produktname']) ?>">
 
@@ -57,8 +60,15 @@
         <?php endforeach; ?>
     </select>
 
-    <label for="bild_pfad">Bildpfad</label>
-    <input type="text" id="bild_pfad" name="bild_pfad" maxlength="255" placeholder="img/spaghetti.jpg" value="<?= e($produkt['bild_pfad']) ?>">
+    <label for="bild">Produktbild</label>
+    <?php if (!empty($produkt['bild_pfad'])): ?>
+        <img id="bild-vorschau" class="vorschau" src="<?= e($produkt['bild_pfad']) ?>" alt="Aktuelles Produktbild">
+    <?php else: ?>
+        <!-- leere Vorschau, wird per JavaScript gefüllt, sobald ein Bild gewählt ist -->
+        <img id="bild-vorschau" class="vorschau" src="data:," alt="Vorschau Produktbild" hidden>
+    <?php endif; ?>
+    <input type="file" id="bild" name="bild" accept="image/jpeg,image/png,image/webp,image/gif">
+    <small>JPG, PNG, WEBP oder GIF, max. 2 MB.<?= empty($produkt['bild_pfad']) ? '' : ' Leer lassen, um das aktuelle Bild zu behalten.' ?></small>
 
     <div class="formular-knoepfe">
         <button type="submit" class="knopf"><?= e($knopf_text) ?></button>

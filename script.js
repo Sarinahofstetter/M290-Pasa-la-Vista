@@ -17,3 +17,16 @@ if (suche) {
         });
     });
 }
+
+// Bildvorschau: zeigt das gewählte Bild sofort an, noch bevor gespeichert wird
+const bildFeld = document.getElementById('bild');
+const vorschau = document.getElementById('bild-vorschau');
+if (bildFeld && vorschau) {
+    bildFeld.addEventListener('change', function () {
+        const datei = bildFeld.files[0];
+        if (datei) {
+            vorschau.src = URL.createObjectURL(datei);
+            vorschau.hidden = false;
+        }
+    });
+}

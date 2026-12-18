@@ -19,9 +19,17 @@ $produkt = [
 // Wurde das Formular abgeschickt?
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     [$produkt, $fehler] = produkt_pruefen($_POST);
+    [$bild_endung, $bild_fehler] = bild_pruefen($_FILES['bild'] ?? null);
+    if ($bild_fehler) {
+        $fehler[] = $bild_fehler;
+    }
 
     if (!$fehler) {
+        $bild_pfad = null;
         try {
+            // Transaktion: Produkt und Bildpfad werden zusammen gespeichert oder gar nicht
+            $pdo->beginTransaction();
+
             // Prepared Statement: Die ? werden sicher durch die Werte ersetzt (Schutz vor SQL-Injection)
             $stmt = $pdo->prepare(
                 'INSERT INTO produkt (produktname, beschreibung, preis_chf, packungsgroesse, produktstatus,
@@ -29,8 +37,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
             );
             $stmt->execute(produkt_werte($produkt));
+            $neue_nr = (int) $pdo->lastInsertId(); // die Nummer, die AUTO_INCREMENT vergeben hat
+
+            if ($bild_endung) {
+                $bild_pfad = bild_speichern($_FILES['bild'], $neue_nr, $bild_endung);
+                $pdo->prepare('UPDATE produkt SET bild_pfad = ? WHERE produkt_nr = ?')
+                    ->execute([$bild_pfad, $neue_nr]);
+            }
+
+            $pdo->commit();
             weiterleiten('index.php?meldung=neu');
-        } catch (PDOException $ex) {
+        } catch (Exception $ex) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            upload_loeschen($bild_pfad);
             // 23000 = ein Fremdschlüssel zeigt ins Leere (z.B. Kategorie gibt es nicht)
             $fehler[] = $ex->getCode() === '23000'
                 ? 'Kategorie, Anlass oder Lieferant ist ungültig.'
