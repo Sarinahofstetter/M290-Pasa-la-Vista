@@ -2,3 +2,5 @@ config.php
 .env
 .vscode/
 .idea/
+img/
+uploads/
